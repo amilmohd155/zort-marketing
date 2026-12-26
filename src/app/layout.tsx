@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Inter, Mona_Sans } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components";
+import { Header } from "@/components/header";
 import { cn } from "@/lib/utils";
 import { Footer } from "@/sections";
-import Provider from "@/provider";
-import { Analytics } from "@vercel/analytics/react";
+import { siteUrl } from "@/data";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,12 +15,13 @@ const inter = Inter({
 const monaSans = Mona_Sans({
   variable: "--font-mona-sans",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
   title: "Zort - AI-Powered Bet Tracking",
   description: "Track your betslips!",
-  metadataBase: new URL("https://zort-marketing.vercel.app/"),
+  metadataBase: new URL(siteUrl),
 };
 
 export default function RootLayout({
@@ -29,18 +30,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={cn(
-          ` ${inter.variable} ${monaSans.variable}`,
-          "min-h-screen antialiased",
-        )}
-      >
-        <Provider>
-          <Header />
-          {children}
-          <Footer />
-        </Provider>
+    <html
+      lang="en"
+      className={cn(inter.variable, monaSans.variable)}
+      // Tells Next to jump, not glide, on route changes.
+      data-scroll-behavior="smooth"
+    >
+      <body className="min-h-screen font-sans antialiased">
+        <Header />
+        {children}
+        <Footer />
         <Analytics />
       </body>
     </html>

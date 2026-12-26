@@ -9,7 +9,7 @@ export const SupportModal = ({
   closeAction: () => void;
 }) => {
   return (
-    <Modal open={open} closeAction={closeAction}>
+    <Modal open={open} closeAction={closeAction} labelledBy="support-title">
       <SupportForm closeAction={closeAction} />
     </Modal>
   );

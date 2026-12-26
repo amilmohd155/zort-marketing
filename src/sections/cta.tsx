@@ -1,54 +1,133 @@
-import { Circles, DownloadButton } from "@/components";
-import { MockDevice } from "@/components/mock-device";
-import Image from "next/image";
+import { FanIn } from "@/components/fan-in";
+import { PropsWithChildren } from "react";
 
-// bg-[#142147]
+import { DownloadButton } from "@/components/buttons";
+import { Reveal } from "@/components/reveal";
+import { cn } from "@/lib/utils";
+
+const Phone = ({
+  label,
+  className,
+  children,
+}: PropsWithChildren<{ label: string; className?: string }>) => (
+  <div
+    role="img"
+    aria-label={label}
+    className={cn(
+      "flex h-[520px] flex-col gap-[1.1em] rounded-[2.4em] border-2 border-zinc-700 bg-black px-[1.1em] py-[2.4em] text-left text-[clamp(6.5px,2.1vw,8px)] sm:text-[clamp(8px,1.1vw,14px)]",
+      className,
+    )}
+  >
+    {children}
+  </div>
+);
+
+const Row = ({
+  label,
+  value,
+  className,
+}: {
+  label: string;
+  value: string;
+  className?: string;
+}) => (
+  <div className="flex justify-between gap-[0.5em]">
+    <span className="text-muted-foreground">{label}</span>
+    <strong className={cn("whitespace-nowrap", className)}>{value}</strong>
+  </div>
+);
+
+const sports = [
+  { name: "Football", share: "45%", width: "w-[45%]" },
+  { name: "Basketball", share: "30%", width: "w-[30%]" },
+  { name: "F1", share: "25%", width: "w-1/4" },
+];
+
 export const CTA = () => {
   return (
-    <section className="text-primary-foreground relative overflow-clip">
-      <div className="container mx-auto">
-        <div className="px-4 py-12">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div className="flex flex-col items-center justify-center gap-y-5 lg:items-start">
-              <h2 className="font-display max-w-md text-center text-3xl font-bold lg:text-start lg:text-6xl lg:leading-18">
-                Ready to boost your betting experience ?
-              </h2>
-              <DownloadButton className="w-44" />
-            </div>
-            <div className="z-10 mx-auto flex flex-row">
-              <MockDevice className="origin-top-right -rotate-12">
-                <Image
-                  src="/screens/screen1.png"
-                  alt="App screenshot 1"
-                  width={1206}
-                  height={2622}
-                  className="aspect-auto w-[200px]"
-                />
-              </MockDevice>
-              <MockDevice className="z-0">
-                <Image
-                  src="/screens/screen2.png"
-                  alt="App screenshot 2"
-                  width={1206}
-                  height={2622}
-                  className="aspect-auto w-[200px]"
-                />
-              </MockDevice>
-              <MockDevice className="-z-10 origin-top-left rotate-12">
-                <Image
-                  src="/screens/screen3.png"
-                  alt="App screenshot 3"
-                  width={1206}
-                  height={2622}
-                  className="aspect-auto w-[200px]"
-                />
-              </MockDevice>
-            </div>
+    <section
+      id="get"
+      className="from-primary/35 overflow-clip bg-radial-[ellipse_70%_80%_at_50%_100%] to-transparent to-70% pt-30"
+    >
+      <div className="wrap flex flex-col items-center gap-8 text-center">
+        <Reveal>
+          <h2 className="section-title max-w-[720px]">
+            Your next slip is the first entry
+          </h2>
+        </Reveal>
+        <DownloadButton />
+        <FanIn className="flex h-[clamp(260px,38vw,460px)] w-full items-start justify-center">
+          <div className="w-[29%] max-w-[220px] flex-none">
+            <Phone
+              label="Zort home screen"
+              className="translate-y-14 -rotate-9"
+            >
+              <strong className="font-display wide text-[1.6em] whitespace-nowrap">
+                Bet tracker
+              </strong>
+              <Row label="Total bets" value="48" />
+              <Row label="Win rate" value="17.0%" />
+              <Row label="Balance" value="£680.60" />
+              <span className="bg-primary mt-[1em] flex min-h-[3em] items-center justify-center rounded-full font-semibold">
+                Add new bet
+              </span>
+            </Phone>
           </div>
-        </div>
+          <div className="z-10 w-[33%] max-w-[250px] flex-none">
+            <Phone label="Zort balance screen">
+              <span className="text-muted-foreground text-center">
+                Total balance
+              </span>
+              <span className="text-center">
+                <span className="font-display wide text-[2.4em] font-bold">
+                  £680.60
+                </span>
+              </span>
+              <svg viewBox="0 0 240 110" className="text-primary w-full">
+                <polyline
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  points="0,96 30,102 62,78 95,84 128,56 160,66 196,30 240,14"
+                />
+              </svg>
+              <Row
+                label="Best win"
+                value="£145.50"
+                className="text-emerald-500"
+              />
+              <Row
+                label="Worst loss"
+                value="-£50.00"
+                className="text-destructive"
+              />
+            </Phone>
+          </div>
+          <div className="w-[29%] max-w-[220px] flex-none">
+            <Phone
+              label="Zort statistics screen"
+              className="translate-y-14 rotate-9"
+            >
+              <strong className="font-display wide text-[1.6em]">
+                Statistics
+              </strong>
+              {sports.map((sport) => (
+                <div key={sport.name} className="flex flex-col gap-[1.1em]">
+                  <Row label={sport.name} value={sport.share} />
+                  <div className="bg-muted h-[0.7em] rounded-full">
+                    <div
+                      className={cn(
+                        "bg-primary h-full rounded-full",
+                        sport.width,
+                      )}
+                    />
+                  </div>
+                </div>
+              ))}
+            </Phone>
+          </div>
+        </FanIn>
       </div>
-
-      <Circles className="absolute top-1/2 right-0 left-0 h-full w-full -translate-y-1/2 scale-150 opacity-20 mix-blend-screen blur-2xl md:scale-150 md:opacity-20 lg:scale-200" />
     </section>
   );
 };

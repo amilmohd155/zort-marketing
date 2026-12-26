@@ -10,16 +10,18 @@ export const TermsModal = ({
   closeAction: () => void;
 }) => {
   return (
-    <Modal open={open} closeAction={close}>
+    <Modal open={open} closeAction={close} labelledBy="terms-title">
       {/* Modal Content */}
-      <div className="bg-card prose prose-sm md:prose-base lg:prose-lg prose-invert mx-2 max-h-[70vh] overflow-scroll rounded-xl border px-4">
+      <div className="bg-card prose prose-sm md:prose-base lg:prose-lg prose-invert mx-2 flex max-h-[70vh] min-h-0 flex-col rounded-xl border px-4">
         {/* Modal Header */}
-        <div className="flex flex-row items-center justify-between">
-          <h2>ZORT — Terms and Conditions</h2>
+        <div className="flex shrink-0 flex-row items-center justify-between">
+          <h2 id="terms-title" className="font-display wide">
+            ZORT — Terms and Conditions
+          </h2>
           <CloseButton onClick={close} />
         </div>
         {/* Modal Body */}
-        <div>
+        <div className="min-h-0 overflow-y-auto overscroll-contain">
           <h3 className="text-primary">Last Updated: 07 January 2025</h3>
           <p>
             {` Welcome to ZORT, an AI-powered bet-tracking application operated by

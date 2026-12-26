@@ -1,34 +1,24 @@
-"use client";
-import { SupportModal } from "@/components/modals";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { SupportTrigger } from "@/components/modals/support.trigger";
+import { Reveal } from "@/components/reveal";
 
 export const Support = () => {
-  const [open, setOpen] = useState(false);
-
   return (
-    <section
-      id="support"
-      className="from-primary/10 to-background bg-linear-to-b"
-    >
-      <div className="container mx-auto max-w-screen-xl">
-        <div className="px-4 py-12">
-          <div className="grid min-h-[50vh] grid-cols-1 gap-5">
-            <div className="flex flex-col items-center justify-center gap-y-5">
-              <h2 className="text-center text-3xl font-bold md:text-4xl">
-                Have a question?
-              </h2>
-              <Button
-                size="lg"
-                onClick={() => setOpen(true)}
-                className="cursor-pointer transition-transform duration-300 active:scale-80"
-              >
-                Contact us
-              </Button>
-            </div>
-            <SupportModal closeAction={() => setOpen(false)} open={open} />
-          </div>
-        </div>
+    <section id="support" className="border-border border-t py-24">
+      <div className="wrap flex flex-col items-start gap-4">
+        <Reveal>
+          <h2 className="section-title">Still stuck?</h2>
+        </Reveal>
+        <p className="text-muted-foreground leading-relaxed">
+          Send us a message, or email{" "}
+          <a
+            href="mailto:info@gisanalytics.uk"
+            className="text-foreground underline"
+          >
+            info@gisanalytics.uk
+          </a>
+          .
+        </p>
+        <SupportTrigger />
       </div>
     </section>
   );

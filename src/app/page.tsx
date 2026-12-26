@@ -1,23 +1,25 @@
 import {
   HeroSection,
-  Dashboard,
-  FeatureSection,
   MarqueeSection,
   HowitWorksSection,
-  Support,
+  WordBand,
+  FeatureSection,
+  Faq,
+  Responsible,
   CTA,
+  Support,
 } from "@/sections";
 
 export default function Home() {
   return (
-    <main className="bg-background overflow-x-clip font-[family-name:var(--font-geist-sans)]">
-      <div className="relative flex h-screen flex-col justify-center">
-        <HeroSection />
-        <MarqueeSection />
-      </div>
-      <Dashboard />
-      <FeatureSection />
+    <main className="bg-background overflow-x-clip">
+      <HeroSection />
+      <MarqueeSection />
       <HowitWorksSection />
+      <WordBand />
+      <FeatureSection />
+      <Faq />
+      <Responsible />
       <CTA />
       <Support />
     </main>

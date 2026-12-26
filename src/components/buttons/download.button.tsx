@@ -4,11 +4,7 @@ import { cn } from "@/lib/utils";
 
 export const DownloadButton = ({ className }: { className?: string }) => {
   return (
-    <Link
-      href={process.env.NEXT_PUBLIC_APP_STORE ?? "/"}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <Link href="/" target="_blank" rel="noopener noreferrer">
       <Image
         src="/apple_store.svg"
         width={200}

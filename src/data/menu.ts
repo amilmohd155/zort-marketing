@@ -6,7 +6,7 @@ type Base = {
   href: string;
 };
 
-export type MenuItem =
+type MenuItem =
   | (Base & {
       type: "internal";
     })
@@ -17,29 +17,34 @@ export type MenuItem =
 
 export const menuItems: MenuItem[] = [
   {
-    label: "features",
+    label: "Features",
     href: "#features",
     type: "internal",
   },
   {
-    label: "how it works",
+    label: "How it works",
     href: "#how-it-works",
     type: "internal",
   },
   {
-    label: "support",
+    label: "FAQ",
+    href: "#faq",
+    type: "internal",
+  },
+  {
+    label: "Support",
     href: "#support",
     type: "internal",
   },
   {
-    label: "instagram",
-    href: process.env.NEXT_PUBLIC_INSTAGRAM || "#",
+    label: "Instagram",
+    href: "/",
     type: "social",
     icon: FaInstagram,
   },
   {
-    label: "tiktok",
-    href: process.env.NEXT_PUBLIC_TIKTOK || "#",
+    label: "TikTok",
+    href: "/",
     type: "social",
     icon: FaTiktok,
   },
